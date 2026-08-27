@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package cotizacion;
+
+option go_package = "proyecto2/proto/cotizacion";
+
+// 1. Servicio con Server-Side Streaming
+service CotizacionService {
+    // Nota la palabra clave "stream" en la respuesta:
+    // 1 Petición -> Múltiples Respuestas (Flujo continuo)
+    rpc TransmitirPrecios (PrecioRequest) returns (stream PrecioResponse);
+}
+
+// 2. Petición del cliente
+message PrecioRequest {
+    string cripto = 1;      // Ej: "BTC", "ETH"
+    int32 cantidad_updates = 2; // Cuántas actualizaciones quiere recibir
+}
+
+// 3. Respuesta que el servidor emitirá varias veces
+message PrecioResponse {
+    string cripto = 1;
+    double precio = 2;
+    string timestamp = 3;
+    int32 secuencia = 4;
+}
